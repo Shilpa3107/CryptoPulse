@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import * as React from "react"
@@ -185,6 +186,23 @@ const Sidebar = React.forwardRef<
 
 
     if (!mounted && collapsible !== "none") {
+      if (collapsible === 'icon') {
+        return (
+          <div className="group peer hidden md:block text-sidebar-foreground"
+            data-state="collapsed"
+            data-collapsible="icon"
+            data-variant={variant}
+            data-side={side}
+          >
+            <div
+              className={cn(
+                "duration-200 relative h-svh w-[--sidebar-width] bg-transparent transition-[width] ease-linear",
+                "group-data-[collapsible=icon]:w-[--sidebar-width-icon]"
+              )}
+             />
+          </div>
+        )
+      }
       return null;
     }
 
