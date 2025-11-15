@@ -15,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { DollarSign, Loader2, Search, Zap, ZapOff } from "lucide-react";
-import React, { useActionState, useState } from "react";
-import { useFormStatus } from "react-dom";
+import React, { useEffect, useId, useState } from "react";
+import { useFormState, useFormStatus } from "react-dom";
 import { CryptoChart } from "./crypto-chart";
 
 const initialState: State = { message: null, errors: {}, data: null };
@@ -41,12 +41,13 @@ function SubmitButton() {
 }
 
 export function CryptoDashboard() {
-  const [state, dispatch] = useActionState(fetchCryptoData, initialState);
+  const [state, dispatch] = useFormState(fetchCryptoData, initialState);
   const { toast } = useToast();
   const [symbol, setSymbol] = useState('BTC');
   const [exchange, setExchange] = useState('Coinbase');
+  const uniqueId = useId();
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (state.message && state.errors) {
       toast({
         variant: "destructive",
@@ -54,7 +55,15 @@ export function CryptoDashboard() {
         description: state.message,
       });
     }
-  }, [state, toast]);
+  }, [state.message, state.errors, toast]);
+  
+  useEffect(() => {
+    if (state.data) {
+      setSymbol(state.data.symbol);
+      // The exchange is part of the form submission but not returned in state.data,
+      // so we can't update it here. We will rely on the input's onChange.
+    }
+  }, [state.data]);
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -109,7 +118,7 @@ export function CryptoDashboard() {
 
         {state.data && (
            <Card
-           key={state.data.symbol}
+           key={uniqueId}
            className="animate-in fade-in-0 zoom-in-95"
          >
            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
