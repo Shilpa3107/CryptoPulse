@@ -105,7 +105,7 @@ export function CryptoDashboard() {
 
         {state.data && (
            <Card
-           key={Date.now()}
+           key={state.data.symbol}
            className="animate-in fade-in-0 zoom-in-95"
          >
            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

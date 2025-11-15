@@ -15,25 +15,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-
-const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
-];
-
-const chartDataMonthly = Array.from({ length: 30 }, (_, i) => {
-  const date = new Date();
-  date.setDate(date.getDate() - (29 - i));
-  return {
-    date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-    price: 45000 + Math.sin(i * 0.5) * 2000 + Math.random() * 1000 - 500,
-  };
-});
-
+import { useEffect, useState } from "react";
 
 const chartConfig = {
   price: {
@@ -42,7 +24,29 @@ const chartConfig = {
   },
 };
 
+type ChartData = {
+  date: string;
+  price: number;
+};
+
 export function CryptoChart() {
+  const [chartData, setChartData] = useState<ChartData[]>([]);
+
+  useEffect(() => {
+    const data = Array.from({ length: 30 }, (_, i) => {
+      const date = new Date();
+      date.setDate(date.getDate() - (29 - i));
+      return {
+        date: date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        }),
+        price: 45000 + Math.sin(i * 0.5) * 2000 + Math.random() * 1000 - 500,
+      };
+    });
+    setChartData(data);
+  }, []);
+
   return (
     <Card>
       <CardHeader>
@@ -53,7 +57,7 @@ export function CryptoChart() {
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
           <AreaChart
             accessibilityLayer
-            data={chartDataMonthly}
+            data={chartData}
             margin={{
               left: 12,
               right: 12,
@@ -66,22 +70,26 @@ export function CryptoChart() {
               axisLine={false}
               tickMargin={8}
               tickFormatter={(value, index) => {
-                const date = new Date(chartDataMonthly[index].date);
-                if (date.getDate() % 7 === 1 || index === 0 || index === chartDataMonthly.length -1) {
+                if (chartData.length === 0) return "";
+                const date = new Date(chartData[index].date);
+                if (date.getDate() % 7 === 1 || index === 0 || index === chartData.length - 1) {
                   return value;
                 }
                 return "";
               }}
             />
-             <YAxis
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                tickCount={5}
-                domain={['dataMin - 5000', 'dataMax + 5000']}
-                tickFormatter={(value) => `$${Number(value) / 1000}k`}
-              />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
+            <YAxis
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tickCount={5}
+              domain={["dataMin - 5000", "dataMax + 5000"]}
+              tickFormatter={(value) => `$${Number(value) / 1000}k`}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="line" />}
+            />
             <defs>
               <linearGradient id="fillPrice" x1="0" y1="0" x2="0" y2="1">
                 <stop
