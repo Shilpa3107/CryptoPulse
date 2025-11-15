@@ -29,6 +29,30 @@
       "description": "KuCoin logo",
       "imageUrl": "https://images.unsplash.com/photo-1656523537172-63d277539a03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "crypto logo"
+    },
+    {
+      "id": "metamask",
+      "description": "MetaMask logo",
+      "imageUrl": "https://images.unsplash.com/photo-1656523537172-63d277539a03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
+    },
+    {
+      "id": "ledger",
+      "description": "Ledger logo",
+      "imageUrl": "https://images.unsplash.com/photo-1651221436727-28b9c922db97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
+    },
+    {
+      "id": "trezor",
+      "description": "Trezor logo",
+      "imageUrl": "https://images.unsplash.com/photo-1706086699531-c0591a87c73a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
+    },
+    {
+      "id": "exodus",
+      "description": "Exodus logo",
+      "imageUrl": "https://images.unsplash.com/photo-1732111816779-aeec50f788ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
     }
   ]
 }
