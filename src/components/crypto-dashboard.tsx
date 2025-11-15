@@ -15,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { DollarSign, Loader2, Search, Zap, ZapOff } from "lucide-react";
-import React from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import React, { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { CryptoChart } from "./crypto-chart";
 
 const initialState: State = { message: null, errors: {}, data: null };
@@ -41,7 +41,7 @@ function SubmitButton() {
 }
 
 export function CryptoDashboard() {
-  const [state, dispatch] = useFormState(fetchCryptoData, initialState);
+  const [state, dispatch] = useActionState(fetchCryptoData, initialState);
   const { toast } = useToast();
 
   React.useEffect(() => {
