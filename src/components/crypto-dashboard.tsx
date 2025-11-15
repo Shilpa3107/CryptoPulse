@@ -83,8 +83,7 @@ export function CryptoDashboard() {
                   name="cryptoSymbol"
                   placeholder="e.g., BTC"
                   required
-                  value={symbol}
-                  onChange={(e) => setSymbol(e.target.value.toUpperCase())}
+                  defaultValue={symbol}
                 />
                 {state.errors?.cryptoSymbol && (
                   <p className="text-sm font-medium text-destructive">
@@ -99,8 +98,7 @@ export function CryptoDashboard() {
                   name="exchange"
                   placeholder="e.g., Coinbase"
                   required
-                  value={exchange}
-                  onChange={(e) => setExchange(e.target.value)}
+                  defaultValue={exchange}
                 />
                 {state.errors?.exchange && (
                   <p className="text-sm font-medium text-destructive">
@@ -142,7 +140,7 @@ export function CryptoDashboard() {
         )}
       </div>
       <div className="lg:col-span-2">
-        <CryptoChart symbol={symbol} />
+        <CryptoChart symbol={symbol} exchange={exchange} />
       </div>
     </div>
   );

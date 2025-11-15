@@ -31,16 +31,18 @@ type ChartData = {
 
 type CryptoChartProps = {
   symbol: string;
+  exchange: string;
 };
 
-export function CryptoChart({ symbol }: CryptoChartProps) {
+export function CryptoChart({ symbol, exchange }: CryptoChartProps) {
   const [chartData, setChartData] = useState<ChartData[]>([]);
 
   useEffect(() => {
-    // Simple hash function to generate a different seed for each symbol
+    // Simple hash function to generate a different seed for each symbol and exchange
     let seed = 0;
-    for (let i = 0; i < symbol.length; i++) {
-      seed = (seed << 5) - seed + symbol.charCodeAt(i);
+    const combinedString = symbol + exchange;
+    for (let i = 0; i < combinedString.length; i++) {
+      seed = (seed << 5) - seed + combinedString.charCodeAt(i);
       seed |= 0; // Convert to 32bit integer
     }
 
@@ -61,12 +63,12 @@ export function CryptoChart({ symbol }: CryptoChartProps) {
       };
     });
     setChartData(data);
-  }, [symbol]);
+  }, [symbol, exchange]);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Historical Data for {symbol}</CardTitle>
+        <CardTitle>Historical Data for {symbol} on {exchange}</CardTitle>
         <CardDescription>Price trend for the last 30 days</CardDescription>
       </CardHeader>
       <CardContent>
