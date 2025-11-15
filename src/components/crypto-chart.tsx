@@ -29,28 +29,44 @@ type ChartData = {
   price: number;
 };
 
-export function CryptoChart() {
+type CryptoChartProps = {
+  symbol: string;
+};
+
+export function CryptoChart({ symbol }: CryptoChartProps) {
   const [chartData, setChartData] = useState<ChartData[]>([]);
 
   useEffect(() => {
+    // Simple hash function to generate a different seed for each symbol
+    let seed = 0;
+    for (let i = 0; i < symbol.length; i++) {
+      seed = (seed << 5) - seed + symbol.charCodeAt(i);
+      seed |= 0; // Convert to 32bit integer
+    }
+
     const data = Array.from({ length: 30 }, (_, i) => {
       const date = new Date();
       date.setDate(date.getDate() - (29 - i));
+      
+      // Use the seed to create a deterministic-random starting price
+      const basePrice = 45000 + (seed % 10000);
+      const randomFactor = (seed % 100) / 100;
+
       return {
         date: date.toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
         }),
-        price: 45000 + Math.sin(i * 0.5) * 2000 + Math.random() * 1000 - 500,
+        price: basePrice + Math.sin(i * 0.5 + randomFactor * Math.PI) * 2000 + (Math.random() - 0.5) * 1000,
       };
     });
     setChartData(data);
-  }, []);
+  }, [symbol]);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Historical Data</CardTitle>
+        <CardTitle>Historical Data for {symbol}</CardTitle>
         <CardDescription>Price trend for the last 30 days</CardDescription>
       </CardHeader>
       <CardContent>

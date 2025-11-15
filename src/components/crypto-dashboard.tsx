@@ -58,15 +58,8 @@ export function CryptoDashboard() {
   }, [state.message, state.errors, toast]);
   
   useEffect(() => {
-    // When the form action is successful and returns data,
-    // update the local state for the input fields.
     if (state.data) {
       setSymbol(state.data.symbol);
-      // The exchange is part of the form submission but not returned in state.data.
-      // To keep the UI consistent, we can grab it from the form that was submitted.
-      // However, the `state` from useActionState doesn't contain the submitted form data.
-      // We'll rely on the input's `value` prop being tied to our local state `exchange`.
-      // The logic in the form action will use the value from the submitted form.
     }
   }, [state.data]);
 
@@ -149,7 +142,7 @@ export function CryptoDashboard() {
         )}
       </div>
       <div className="lg:col-span-2">
-        <CryptoChart />
+        <CryptoChart symbol={symbol} />
       </div>
     </div>
   );
