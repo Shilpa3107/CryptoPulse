@@ -1,5 +1,6 @@
 
 
+
 "use client"
 
 import * as React from "react"
@@ -184,11 +185,11 @@ const Sidebar = React.forwardRef<
       setMounted(true)
     }, [])
 
-
-    if (!mounted && collapsible !== "none") {
+    if (!mounted) {
       if (collapsible === 'icon') {
         return (
-          <div className="group peer hidden md:block text-sidebar-foreground"
+          <div
+            className="group peer hidden md:block"
             data-state="collapsed"
             data-collapsible="icon"
             data-variant={variant}
@@ -199,11 +200,11 @@ const Sidebar = React.forwardRef<
                 "duration-200 relative h-svh w-[--sidebar-width] bg-transparent transition-[width] ease-linear",
                 "group-data-[collapsible=icon]:w-[--sidebar-width-icon]"
               )}
-             />
+            />
           </div>
         )
       }
-      return null;
+      return null
     }
 
     if (collapsible === "none") {
@@ -244,7 +245,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="group peer hidden md:block text-sidebar-foreground"
+        className="group peer hidden text-sidebar-foreground md:block"
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
