@@ -1,3 +1,5 @@
+
+'use client';
 import {
   Coins,
   LayoutDashboard,
@@ -19,9 +21,13 @@ import { CryptoDashboard } from '@/components/crypto-dashboard';
 import { Header } from '@/components/header';
 import { Logo } from '@/components/icons';
 import { placeholderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Home() {
   const userAvatar = placeholderImages.find(img => img.id === 'user-avatar');
+  const pathname = usePathname();
+
   return (
     <div className="flex min-h-screen">
       <Sidebar>
@@ -31,28 +37,44 @@ export default function Home() {
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton isActive tooltip="Dashboard">
-                <LayoutDashboard />
-                <span className="font-headline">Dashboard</span>
-              </SidebarMenuButton>
+              <Link href="/" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/'} tooltip="Dashboard">
+                  <div>
+                    <LayoutDashboard />
+                    <span className="font-headline">Dashboard</span>
+                  </div>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Exchanges">
-                <Coins />
-                <span className="font-headline">Exchanges</span>
-              </SidebarMenuButton>
+              <Link href="/exchanges" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/exchanges'} tooltip="Exchanges">
+                  <div>
+                    <Coins />
+                    <span className="font-headline">Exchanges</span>
+                  </div>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Wallets">
-                <Wallet />
-                <span className="font-headline">Wallets</span>
-              </SidebarMenuButton>
+              <Link href="/wallets" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/wallets'} tooltip="Wallets">
+                  <div>
+                    <Wallet />
+                    <span className="font-headline">Wallets</span>
+                  </div>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Settings">
-                <Settings />
-                <span className="font-headline">Settings</span>
-              </SidebarMenuButton>
+              <Link href="/settings" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/settings'} tooltip="Settings">
+                  <div>
+                    <Settings />
+                    <span className="font-headline">Settings</span>
+                  </div>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
