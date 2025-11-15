@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { DollarSign, Loader2, Search, Zap, ZapOff } from "lucide-react";
-import React, { useActionState } from "react";
+import React, { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { CryptoChart } from "./crypto-chart";
 
@@ -43,6 +43,8 @@ function SubmitButton() {
 export function CryptoDashboard() {
   const [state, dispatch] = useActionState(fetchCryptoData, initialState);
   const { toast } = useToast();
+  const [symbol, setSymbol] = useState('BTC');
+  const [exchange, setExchange] = useState('Coinbase');
 
   React.useEffect(() => {
     if (state.message && state.errors) {
@@ -73,7 +75,8 @@ export function CryptoDashboard() {
                   name="cryptoSymbol"
                   placeholder="e.g., BTC"
                   required
-                  defaultValue="BTC"
+                  value={symbol}
+                  onChange={(e) => setSymbol(e.target.value)}
                 />
                 {state.errors?.cryptoSymbol && (
                   <p className="text-sm font-medium text-destructive">
@@ -88,7 +91,8 @@ export function CryptoDashboard() {
                   name="exchange"
                   placeholder="e.g., Coinbase"
                   required
-                  defaultValue="Coinbase"
+                  value={exchange}
+                  onChange={(e) => setExchange(e.target.value)}
                 />
                 {state.errors?.exchange && (
                   <p className="text-sm font-medium text-destructive">
