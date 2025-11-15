@@ -15,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { DollarSign, Loader2, Search, Zap, ZapOff } from "lucide-react";
-import React, { useEffect, useId, useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import React, { useEffect, useId, useState, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { CryptoChart } from "./crypto-chart";
 
 const initialState: State = { message: null, errors: {}, data: null };
@@ -41,7 +41,7 @@ function SubmitButton() {
 }
 
 export function CryptoDashboard() {
-  const [state, dispatch] = useFormState(fetchCryptoData, initialState);
+  const [state, dispatch] = useActionState(fetchCryptoData, initialState);
   const { toast } = useToast();
   const [symbol, setSymbol] = useState('BTC');
   const [exchange, setExchange] = useState('Coinbase');
@@ -58,12 +58,18 @@ export function CryptoDashboard() {
   }, [state.message, state.errors, toast]);
   
   useEffect(() => {
+    // When the form action is successful and returns data,
+    // update the local state for the input fields.
     if (state.data) {
       setSymbol(state.data.symbol);
-      // The exchange is part of the form submission but not returned in state.data,
-      // so we can't update it here. We will rely on the input's onChange.
+      // The exchange is part of the form submission but not returned in state.data.
+      // To keep the UI consistent, we can grab it from the form that was submitted.
+      // However, the `state` from useActionState doesn't contain the submitted form data.
+      // We'll rely on the input's `value` prop being tied to our local state `exchange`.
+      // The logic in the form action will use the value from the submitted form.
     }
   }, [state.data]);
+
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -85,7 +91,7 @@ export function CryptoDashboard() {
                   placeholder="e.g., BTC"
                   required
                   value={symbol}
-                  onChange={(e) => setSymbol(e.target.value)}
+                  onChange={(e) => setSymbol(e.target.value.toUpperCase())}
                 />
                 {state.errors?.cryptoSymbol && (
                   <p className="text-sm font-medium text-destructive">
