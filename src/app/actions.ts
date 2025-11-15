@@ -25,6 +25,7 @@ export type State = {
     price: number;
     source: string;
     symbol: string;
+    exchange: string;
   } | null;
 };
 
@@ -47,16 +48,17 @@ export async function fetchCryptoData(
 
   try {
     const cryptoSymbol = validatedFields.data.cryptoSymbol.toUpperCase();
+    const exchange = validatedFields.data.exchange;
     const data = await getCryptoData({
       cryptoSymbol: cryptoSymbol,
-      exchange: validatedFields.data.exchange,
+      exchange: exchange,
     });
 
     revalidatePath('/');
 
     return {
       message: 'Data fetched successfully.',
-      data: { ...data, symbol: cryptoSymbol },
+      data: { ...data, symbol: cryptoSymbol, exchange: exchange },
     };
   } catch (error) {
     console.error(error);

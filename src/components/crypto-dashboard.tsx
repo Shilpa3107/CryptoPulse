@@ -60,6 +60,7 @@ export function CryptoDashboard() {
   useEffect(() => {
     if (state.data) {
       setSymbol(state.data.symbol);
+      setExchange(state.data.exchange);
     }
   }, [state.data]);
 
@@ -83,7 +84,8 @@ export function CryptoDashboard() {
                   name="cryptoSymbol"
                   placeholder="e.g., BTC"
                   required
-                  defaultValue={symbol}
+                  value={symbol}
+                  onChange={(e) => setSymbol(e.target.value)}
                 />
                 {state.errors?.cryptoSymbol && (
                   <p className="text-sm font-medium text-destructive">
@@ -98,7 +100,8 @@ export function CryptoDashboard() {
                   name="exchange"
                   placeholder="e.g., Coinbase"
                   required
-                  defaultValue={exchange}
+                  value={exchange}
+                  onChange={(e) => setExchange(e.target.value)}
                 />
                 {state.errors?.exchange && (
                   <p className="text-sm font-medium text-destructive">
@@ -119,7 +122,7 @@ export function CryptoDashboard() {
            className="animate-in fade-in-0 zoom-in-95"
          >
            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-             <CardTitle className="text-sm font-medium">{state.data.symbol}/USD</CardTitle>
+             <CardTitle className="text-sm font-medium">{state.data.symbol}/USD on {state.data.exchange}</CardTitle>
              <DollarSign className="h-4 w-4 text-muted-foreground" />
            </CardHeader>
            <CardContent>
