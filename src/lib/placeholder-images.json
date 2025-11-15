@@ -5,6 +5,30 @@
       "description": "User avatar placeholder",
       "imageUrl": "https://images.unsplash.com/photo-1695470667338-e7e8608ff048?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBmYWNlfGVufDB8fHx8MTc2MzA5NDY2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person face"
+    },
+    {
+      "id": "coinbase",
+      "description": "Coinbase logo",
+      "imageUrl": "https://images.unsplash.com/photo-1651221436727-28b9c922db97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
+    },
+    {
+      "id": "binance",
+      "description": "Binance logo",
+      "imageUrl": "https://images.unsplash.com/photo-1656523864170-d4a1b4a263b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
+    },
+    {
+      "id": "kraken",
+      "description": "Kraken logo",
+      "imageUrl": "https://images.unsplash.com/photo-1706086699518-ebc67759cdcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
+    },
+    {
+      "id": "kucoin",
+      "description": "KuCoin logo",
+      "imageUrl": "https://images.unsplash.com/photo-1656523537172-63d277539a03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcnlwdG8lMjBsb2dvfGVufDB8fHx8MTc2MzE5ODEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto logo"
     }
   ]
 }
