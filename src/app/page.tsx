@@ -81,13 +81,17 @@ export default function Home() {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton>
-                <Avatar className="size-8">
-                  {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
-                  <AvatarFallback>U</AvatarFallback>
-                </Avatar>
-                <span className="font-headline">User</span>
-              </SidebarMenuButton>
+              <Link href="/profile" passHref>
+                <SidebarMenuButton asChild isActive={pathname === '/profile'}>
+                  <div>
+                    <Avatar className="size-8">
+                      {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
+                      <AvatarFallback>U</AvatarFallback>
+                    </Avatar>
+                    <span className="font-headline">User</span>
+                  </div>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
