@@ -22,6 +22,7 @@ import { Logo } from '@/components/icons';
 import { placeholderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function SettingsPage() {
   const userAvatar = placeholderImages.find(img => img.id === 'user-avatar');
@@ -94,7 +95,17 @@ export default function SettingsPage() {
       <SidebarInset>
         <Header />
         <main className="flex-1 overflow-y-auto p-4 md:p-8">
-          <h1 className="text-2xl font-semibold">Settings</h1>
+          <div className="space-y-4">
+            <h1 className="text-2xl font-semibold">Settings</h1>
+            <Card>
+              <CardHeader>
+                <CardTitle>Under Construction</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>This page is currently under construction. Please check back later!</p>
+              </CardContent>
+            </Card>
+          </div>
         </main>
       </SidebarInset>
     </div>
